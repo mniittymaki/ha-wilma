@@ -585,6 +585,7 @@ class GradeSensor(Base):
     _attr_icon = "mdi:school"
     _attr_native_unit_of_measurement = "kpl"
     _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"grades"})
 
     def __init__(self, coordinator, entry, child_id=None, child_name=None):
         super().__init__(coordinator, entry, "grades", child_id, child_name)
@@ -603,6 +604,20 @@ class GradeSensor(Base):
         }
         for i, item in enumerate(self.school.unread_grades[:12], start=1):
             attrs[f"grade_{i}"] = _join(item.date, item.subject, item.grade, item.name)
+        # grade_N lists the first unread grades in Wilma's order (oldest first), so the newest
+        # ones fall outside it. This list has every grade newest first, seen ones included.
+        newest = sorted(self.school.grades, key=lambda g: g.date, reverse=True)
+        attrs["grades"] = [
+            {
+                "date": g.date,
+                "subject": g.subject,
+                "grade": g.grade,
+                "name": g.name,
+                "teacher": g.teacher,
+                "seen": g.seen,
+            }
+            for g in newest[:30]
+        ]
         return attrs
 
 
