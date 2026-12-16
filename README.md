@@ -4,7 +4,7 @@ Unofficial Home Assistant integration for [Visma Wilma](https://www.wilma.fi/).
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mniittymaki&repository=ha-wilma&category=integration)
 
-Current version: **1.2.15**.
+Current version: **1.2.21**.
 
 It logs in with a **guardian** username and password, keeps one browser-like session, and polls school pages. There is no Visma developer API key.
 
@@ -74,6 +74,8 @@ Overview `DateArray` stops about 12 days ahead. 1.2.15 fetches `/{id}/schedule?d
 
 A loaded week replaces overview slots. An empty week (autumn break) stays empty. A failed page keeps the overview slots and does not break the update. Subject is the group code plus the Text qualifier (`20SUK SUPER`, `20KS.a`, `20UEEL.1`). Teacher is the staff on that lesson (`Pitkänen Katju (KAKA)`). Room is `Huoneet`. Cancelled and moved lessons are included.
 
+**1.2.21**: Lukio schedule pages often return 0–1 lessons even when the overview Schedule has DateArray entries. An empty schedule page no longer marks the week covered, so overview DateArray slots stay and the calendar fills from them.
+
 ## Homework
 
 The homework date is the assigned day. The item stays in Aktiiviset until that subject's next lesson after that date has ended. `Englanti, A1` matches `ENA1`, `Suomen kieli ja kirjallisuus` matches `SUK`. A and B tracks stay apart. Each `hw_*` line ends with a match hint.
@@ -100,6 +102,7 @@ Password login only. No sending messages, no reporting absences. Fetching a body
 
 | Version | Notes |
 |---|---|
+| 1.2.21 | Lukio empty schedule page keeps overview DateArray slots |
 | 1.2.15 | Five schedule weeks from `schedule?date=` |
 | 1.2.14 | Message body, pins, `notes`, dated `schedule`, doctor's visit as absence |
 | 1.2.11 | Attendance table rows |
