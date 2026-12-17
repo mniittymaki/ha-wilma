@@ -964,13 +964,18 @@ async def _load_schedule_weeks(session: aiohttp.ClientSession, base_url: str, us
         data.probes.append(f"{path} {status} lessons={len(lessons)}")
         # Lukio schedule pages often return 0-1 lessons even when the overview
         # Schedule has DateArray entries for the week. Only mark the week covered
-        # (and strip overview slots) when the page actually returned lessons.
-        if lessons:
+        # (and strip overview slots) when the page returned a meaningful number
+        # of lessons. A handful of lessons is not a full timetable.
+        MIN_LESSONS_FOR_COVER = 5
+        if len(lessons) >= MIN_LESSONS_FOR_COVER:
             data.covered_weeks.append(week.isoformat())
             _strip_covered_week(data.schedule, week)
             data.schedule.extend(lessons)
         else:
-            data.probes.append(f"{path} empty, keeping overview slots")
+            # Keep overview DateArray slots. Add any dated lessons from the page
+            # without stripping, so a single exam or event does not erase the week.
+            data.schedule.extend(lessons)
+            data.probes.append(f"{path} few lessons, keeping overview slots")
     data.schedule = _dedupe_lessons(data.schedule)
 
 

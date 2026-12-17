@@ -4,7 +4,7 @@ Unofficial Home Assistant integration for [Visma Wilma](https://www.wilma.fi/).
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mniittymaki&repository=ha-wilma&category=integration)
 
-Current version: **1.2.21**.
+Current version: **1.2.23**.
 
 It logs in with a **guardian** username and password, keeps one browser-like session, and polls school pages. There is no Visma developer API key.
 
@@ -102,6 +102,8 @@ Password login only. No sending messages, no reporting absences. Fetching a body
 
 | Version | Notes |
 |---|---|
+| 1.2.23 | Lukio: weeks with <5 lessons keep overview DateArray |
+| 1.2.22 | grades attribute |
 | 1.2.21 | Lukio empty schedule page keeps overview DateArray slots |
 | 1.2.15 | Five schedule weeks from `schedule?date=` |
 | 1.2.14 | Message body, pins, `notes`, dated `schedule`, doctor's visit as absence |
